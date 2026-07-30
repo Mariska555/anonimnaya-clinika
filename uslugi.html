@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Услуги наркологической клиники в Дмитрове — Анонимная Клиника Ресурс</title>
+<link rel="stylesheet" href="style.css">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* ===== SERVICES PAGE ===== */
+.page-hero {
+  padding: 140px 0 60px;
+  background: linear-gradient(135deg, var(--teal-light), var(--purple-light));
+}
+
+.page-hero h1 {
+  font-size: 36px;
+  font-weight: 700;
+  line-height: 1.2;
+  margin-bottom: 16px;
+}
+
+.page-hero p {
+  font-size: 16px;
+  color: var(--text-secondary);
+  max-width: 600px;
+}
+
+.services-list {
+  padding: 60px 0 80px;
+}
+
+/* Category block */
+.service-category {
+  margin-bottom: 48px;
+}
+
+.service-category-title {
+  font-size: 24px;
+  font-weight: 700;
+  margin-bottom: 20px;
+  padding-bottom: 12px;
+  border-bottom: 2px solid var(--teal);
+  display: inline-block;
+}
+
+/* Sub-items accordion */
+.service-sub {
+  border-bottom: 1px solid #E5E7EB;
+}
+
+.service-sub-btn {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px 0;
+  background: none;
+  border: none;
+  cursor: pointer;
+  text-align: left;
+}
+
+.service-sub-title {
+  font-size: 17px;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.service-sub-price {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--teal);
+  white-space: nowrap;
+  margin-left: 16px;
+}
+
+.service-sub-icon {
+  width: 24px;
+  height: 24px;
+  color: var(--teal);
+  margin-left: 16px;
+  flex-shrink: 0;
+  transition: transform 0.3s ease;
+}
+
+.service-sub.active .service-sub-icon {
+  transform: rotate(180deg);
+}
+
+.service-sub-content {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.5s cubic-bezier(0.16, 1, 0.3, 1), padding 0.3s ease;
+}
+
+.service-sub.active .service-sub-content {
+  max-height: 800px;
+  padding-bottom: 24px;
+}
+
+.service-sub-content p {
+  font-size: 14px;
+  color: var(--text-secondary);
+  line-height: 1.7;
+  margin-bottom: 12px;
+}
+
+.service-sub-content ul {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 16px;
+}
+
+.service-sub-content ul li {
+  font-size: 14px;
+  color: var(--text-secondary);
+  line-height: 1.7;
+  padding-left: 20px;
+  position: relative;
+}
+
+.service-sub-content ul li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 10px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--teal);
+}
+
+/* Simple item (no sub-items) */
+.service-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px 0;
+  border-bottom: 1px solid #E5E7EB;
+}
+
+.service-item-title {
+  font-size: 17px;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.service-item-price {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--teal);
+  white-space: nowrap;
+  margin-left: 16px;
+}
+
+/* CTA Bar */
+.service-cta-bar {
+  background: linear-gradient(135deg, var(--teal), var(--teal-dark));
+  padding: 40px 0;
+  margin-top: 40px;
+}
+
+.service-cta-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.service-cta-text {
+  color: white;
+}
+
+.service-cta-text h3 {
+  font-size: 22px;
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+
+.service-cta-text p {
+  font-size: 14px;
+  color: rgba(255,255,255,0.8);
+}
+
+@media (max-width: 640px) {
+  .page-hero h1 {
+    font-size: 28px;
+  }
+  .service-category-title {
+    font-size: 20px;
+  }
+  .service-sub-title, .service-item-title {
+    font-size: 15px;
+  }
+  .service-sub-price, .service-item-price {
+    font-size: 14px;
+  }
+}
+</style>
+</head>
+<body>
+
+<!-- Header -->
+<header id="header">
+  <div class="container header-inner">
+    <a href="index.html" class="logo">
+      <img src="logo.png" alt="Анонимная Клиника Ресурс" class="logo-img">
+    </a>
+
+    <nav class="desktop-nav">
+      <a href="uslugi.html">Услуги</a>
+      <a href="index.html#advantages">Преимущества</a>
+      <a href="index.html#stages">Этапы</a>
+      <a href="index.html#faq">FAQ</a>
+      <a href="index.html#contacts">Контакты</a>
+    </nav>
+
+    <div class="header-cta">
+      <a href="tel:+74959674765" class="header-phone">+7 (495) 967-47-65</a>
+      <a href="tel:+74959674765" class="phone-link">
+        <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>
+        24/7
+      </a>
+      <a href="https://t.me/TimurBorisovih" target="_blank" class="btn-primary">Бесплатная консультация</a>
+    </div>
+
+    <button id="menuBtn" class="menu-btn">
+      <svg width="24" height="24" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+    </button>
+  </div>
+</header>
+
+<!-- Mobile Menu -->
+<div id="mobileMenu" class="mobile-menu">
+  <div class="mobile-menu-inner">
+    <div class="mobile-menu-header">
+      <div class="mobile-logo">Анонимная Клиника</div>
+      <button onclick="closeMenu()" class="close-btn">
+        <svg width="24" height="24" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+      </button>
+    </div>
+    <nav class="mobile-nav">
+      <a href="uslugi.html" onclick="closeMenu()">Услуги</a>
+      <a href="index.html#advantages" onclick="closeMenu()">Преимущества</a>
+      <a href="index.html#stages" onclick="closeMenu()">Этапы работы</a>
+      <a href="index.html#faq" onclick="closeMenu()">FAQ</a>
+      <a href="index.html#contacts" onclick="closeMenu()">Контакты</a>
+    </nav>
+    <div class="mobile-cta">
+      <a href="tel:+74959674765" class="mobile-phone">Позвонить 24/7</a>
+      <a href="https://t.me/TimurBorisovih" target="_blank" class="btn-primary">Бесплатная консультация</a>
+    </div>
+  </div>
+</div>
+
+<!-- Page Hero -->
+<section class="page-hero">
+  <div class="container">
+    <h1>Услуги наркологической<br><span class="gradient-text">клиники в Дмитрове</span></h1>
+    <p>Полный спектр помощи при алкогольной и наркотической зависимости. Анонимно, круглосуточно, с выездом на дом и в стационаре.</p>
+  </div>
+</section>
+
+<!-- Services List -->
+<section class="services-list">
+  <div class="container">
+
+    <!-- Категория: Кодирование -->
+    <div class="service-category animate-on-scroll">
+      <h2 class="service-category-title">Кодирование от алкоголизма</h2>
+
+      <div class="service-sub">
+        <button class="service-sub-btn" onclick="toggleSub(this)">
+          <span class="service-sub-title">Кодирование от алкоголизма уколом</span>
+          <span style="display:flex;align-items:center;gap:16px;">
+            <span class="service-sub-price">от 6 500 ₽</span>
+            <svg class="service-sub-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+          </span>
+        </button>
+        <div class="service-sub-content">
+          <p>Инъекционное введение препаратов, блокирующих метаболизм этилового спирта в организме. При попытке употребления алкоголя возникает сильная неприязнь и физиологическая реакция, что формирует устойчивый отрицательный рефлекс.</p>
+          <ul>
+            <li>Препарат Торпедо — срок от 6 месяцев до 3 лет</li>
+            <li>Препарат Аквилонг — срок от 1 до 5 лет</li>
+            <li>Вивитрол инъекция — срок от 1 до 2 лет</li>
+            <li>Осмотр и диагностика перед процедурой</li>
+            <li>Процедура длительностью до 2 часов</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="service-sub">
+        <button class="service-sub-btn" onclick="toggleSub(this)">
+          <span class="service-sub-title">Вшивание ампулы от алкоголизма</span>
+          <span style="display:flex;align-items:center;gap:16px;">
+            <span class="service-sub-price">от 10 500 ₽</span>
+            <svg class="service-sub-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+          </span>
+        </button>
+        <div class="service-sub-content">
+          <p>Хирургическое вшивание под кожу ампулы с препаратом дисульфирама (Эспераль). Препарат постепенно высвобождается в течение длительного срока, обеспечивая стабильную защиту от употребления алкоголя.</p>
+          <ul>
+            <li>Эспераль — срок от 6 месяцев до 5 лет</li>
+            <li>Однократная процедура</li>
+            <li>Минимальная травматичность</li>
+            <li>Контроль состояния после вшивания</li>
+            <li>Возможность удаления ампулы при необходимости</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="service-sub">
+        <button class="service-sub-btn" onclick="toggleSub(this)">
+          <span class="service-sub-title">Кодирование лазером</span>
+          <span style="display:flex;align-items:center;gap:16px;">
+            <span class="service-sub-price">от 8 000 ₽</span>
+            <svg class="service-sub-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+          </span>
+        </button>
+        <div class="service-sub-content">
+          <p>Безинъекционный метод воздействия лазерным лучом на биологически активные точки, отвечающие за формирование алкогольной зависимости. Безболезненно, без побочных эффектов, подходит пациентам с противопоказаниями к медикаментозному кодированию.</p>
+          <ul>
+            <li>Безинвазивный метод — без уколов и таблеток</li>
+            <li>Воздействие на активные точки уха</li>
+            <li>Срок эффекта от 6 месяцев до 2 лет</li>
+            <li>Без побочных реакций</li>
+            <li>Подходит при аллергии на препараты</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="service-sub">
+        <button class="service-sub-btn" onclick="toggleSub(this)">
+          <span class="service-sub-title">Кодирование гипнозом</span>
+          <span style="display:flex;align-items:center;gap:16px;">
+            <span class="service-sub-price">от 6 500 ₽</span>
+            <svg class="service-sub-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+          </span>
+        </button>
+        <div class="service-sub-content">
+          <p>Психотерапевтический метод кодирования через внушение в состоянии гипнотического транса. Формируется устойчивая психологическая установка на отказ от алкоголя на подсознательном уровне. Проводится опытным психотерапевтом-наркологом.</p>
+          <ul>
+            <li>Глубокая психотерапевтическая проработка</li>
+            <li>Формирование отрицательного отношения к алкоголю</li>
+            <li>Срок эффекта от 1 до 5 лет</li>
+            <li>Без медикаментозного воздействия на организм</li>
+            <li>Рекомендуется для пациентов старше 50 лет</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- Категория: Вывод из запоя -->
+    <div class="service-category animate-on-scroll">
+      <h2 class="service-category-title">Выведение из запоя</h2>
+
+      <div class="service-item">
+        <span class="service-item-title">Выведение из запоя на дому</span>
+        <span class="service-item-price">от 5 000 ₽</span>
+      </div>
+      <div class="service-sub-content" style="max-height:none;padding-bottom:20px;">
+        <p>Экстренная помощь при запое с выездом бригады на дом. Снятие абстинентного синдрома, восстановление водно-электролитного баланса, медикаментозная поддержка организма. Бригада приезжает в течение 2,5 часов с момента звонка.</p>
+        <ul>
+          <li>Детоксикация организма капельницами</li>
+          <li>Снятие похмельного синдрома</li>
+          <li>Восстановление сна и аппетита</li>
+          <li>Контроль артериального давления и пульса</li>
+          <li>Выезд круглосуточно по Дмитрову и области</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Категория: Снятие ломки -->
+    <div class="service-category animate-on-scroll">
+      <h2 class="service-category-title">Снятие ломки</h2>
+
+      <div class="service-item">
+        <span class="service-item-title">Снятие ломки (детоксикация)</span>
+        <span class="service-item-price">от 7 000 ₽</span>
+      </div>
+      <div class="service-sub-content" style="max-height:none;padding-bottom:20px;">
+        <p>Купирование абстинентного синдрома при наркотической зависимости. Медикаментозная детоксикация, облегчение физического и психологического состояния пациента. Проводится в стационаре или с выездом на дом.</p>
+        <ul>
+          <li>Детоксикация и купирование абстиненции</li>
+          <li>Симптоматическая терапия</li>
+          <li>Восстановление сна и пищеварения</li>
+          <li>Психологическая поддержка 24/7</li>
+          <li>Подготовка к дальнейшему лечению</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Категория: Реабилитация -->
+    <div class="service-category animate-on-scroll">
+      <h2 class="service-category-title">Реабилитация</h2>
+
+      <div class="service-sub">
+        <button class="service-sub-btn" onclick="toggleSub(this)">
+          <span class="service-sub-title">Реабилитация наркозависимых</span>
+          <span style="display:flex;align-items:center;gap:16px;">
+            <span class="service-sub-price">от 40 000 ₽</span>
+            <svg class="service-sub-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+          </span>
+        </button>
+        <div class="service-sub-content">
+          <p>Полный курс восстановления в закрытом стационаре по программе «12 шагов». Комплексная работа с психологами, наркологами и консультантами по зависимостям. Пациенты находятся под круглосуточным наблюдением в комфортных условиях.</p>
+          <ul>
+            <li>Закрытый стационар в Дмитрове</li>
+            <li>Программа «12 шагов»</li>
+            <li>Индивидуальная и групповая психотерапия</li>
+            <li>Трудотерапия и социальная адаптация</li>
+            <li>Послепроцессное сопровождение</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="service-sub">
+        <button class="service-sub-btn" onclick="toggleSub(this)">
+          <span class="service-sub-title">Ресоциализация</span>
+          <span style="display:flex;align-items:center;gap:16px;">
+            <span class="service-sub-price">от 15 000 ₽</span>
+            <svg class="service-sub-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+          </span>
+        </button>
+        <div class="service-sub-content">
+          <p>Помощь в возвращении к полноценной жизни после завершения основного курса лечения. Восстановление социальных связей, трудовых навыков, формирование здорового образа жизни и устойчивой мотивации на трезвость.</p>
+          <ul>
+            <li>Социальная адаптация и трудоустройство</li>
+            <li>Восстановление семейных отношений</li>
+            <li>Группы взаимопомощи и поддержки</li>
+            <li>Индивидуальная работа с психологом</li>
+            <li>Профилактика рецидивов</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- Категория: Лечение женского алкоголизма -->
+    <div class="service-category animate-on-scroll">
+      <h2 class="service-category-title">Лечение женского алкоголизма</h2>
+
+      <div class="service-item">
+        <span class="service-item-title">Лечение женского алкоголизма</span>
+        <span class="service-item-price">от 5 000 ₽</span>
+      </div>
+      <div class="service-sub-content" style="max-height:none;padding-bottom:20px;">
+        <p>Специализированная программа лечения алкогольной зависимости у женщин с учётом физиологических и психологических особенностей. Деликатный подход, полная конфиденциальность, работа с психотравмами и восстановлением самооценки.</p>
+        <ul>
+          <li>Женская группа психотерапии</li>
+          <li>Работа с семейными конфликтами</li>
+          <li>Восстановление гормонального баланса</li>
+          <li>Индивидуальные консультации с психологом</li>
+          <li>Полная анонимность и конфиденциальность</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Категория: Лечение подростковой наркомании -->
+    <div class="service-category animate-on-scroll">
+      <h2 class="service-category-title">Лечение подростковой наркомании</h2>
+
+      <div class="service-item">
+        <span class="service-item-title">Лечение подростковой наркомании</span>
+        <span class="service-item-price">от 5 000 ₽</span>
+      </div>
+      <div class="service-sub-content" style="max-height:none;padding-bottom:20px;">
+        <p>Специализированная помощь подросткам и молодым людям с наркотической зависимостью. Программа учитывает возрастные особенности, работает с семьёй и социальным окружением. Мягкая мотивация на лечение без принуждения.</p>
+        <ul>
+          <li>Индивидуальная программа для подростков</li>
+          <li>Семейная психотерапия</li>
+          <li>Работа с психотравмами и тревожностью</li>
+          <li>Возвращение к учёбе и социальной жизни</li>
+          <li>Сопровождение после выписки</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Категория: Экстренная помощь -->
+    <div class="service-category animate-on-scroll">
+      <h2 class="service-category-title">Экстренная наркологическая помощь</h2>
+
+      <div class="service-item">
+        <span class="service-item-title">Экстренная наркологическая помощь</span>
+        <span class="service-item-price">от 3 000 ₽</span>
+      </div>
+      <div class="service-sub-content" style="max-height:none;padding-bottom:20px;">
+        <p>Круглосуточная экстренная помощь при передозировке, алкогольном отравлении, острой абстиненции, психозе. Выезд бригады в течение 2,5 часов. Стабилизация состояния, детоксикация, госпитализация при необходимости.</p>
+        <ul>
+          <li>Выезд бригады 24/7 по Дмитрову и области</li>
+          <li>Стабилизация состояния на месте</li>
+          <li>Детоксикация и купирование кризиса</li>
+          <li>Госпитализация в стационар при необходимости</li>
+          <li>Полная анонимность вызова</li>
+        </ul>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- CTA Bar -->
+<section class="service-cta-bar">
+  <div class="container service-cta-inner">
+    <div class="service-cta-text">
+      <h3>Нужна консультация?</h3>
+      <p>Позвоните или напишите — подберём подходящую программу и назовём точную стоимость</p>
+    </div>
+    <a href="tel:+74959674765" class="btn-primary btn-large" style="background:white;color:var(--teal);">
+      <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>
+      +7 (495) 967-47-65
+    </a>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="footer-logo">
+          <img src="logo.png" alt="Анонимная Клиника Ресурс" class="footer-logo-img">
+        </div>
+        <p class="footer-desc">Профессиональная помощь при алкогольной и наркотической зависимости. Анонимно, круглосуточно.</p>
+      </div>
+      <div class="footer-nav">
+        <div class="footer-title">Разделы</div>
+        <a href="index.html#services">Услуги</a>
+        <a href="index.html#advantages">Преимущества</a>
+        <a href="index.html#stages">Этапы работы</a>
+        <a href="index.html#faq">FAQ</a>
+      </div>
+      <div class="footer-nav">
+        <div class="footer-title">Контакты</div>
+        <a href="tel:+74959674765">+7 (495) 967-47-65</a>
+        <span>г. Дмитров, Московская обл.</span>
+        <span>Работаем 24/7</span>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 Анонимная Клиника «Ресурс». Все права защищены.</p>
+      <p>Информация на сайте не является публичной офертой.</p>
+    </div>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+<script>
+function toggleSub(btn) {
+  const item = btn.parentElement;
+  const isActive = item.classList.contains('active');
+  document.querySelectorAll('.service-sub').forEach(s => s.classList.remove('active'));
+  if (!isActive) item.classList.add('active');
+}
+</script>
+</body>
+</html>
